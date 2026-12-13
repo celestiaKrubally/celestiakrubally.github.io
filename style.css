@@ -65,3 +65,22 @@ dl{margin:0}dt{font:400 1.6rem/1.2 var(--display);color:var(--c)}dd{margin:0;pad
 footer{margin-top:5rem;padding-top:2rem;border-top:1px solid var(--line)}footer h2{margin-bottom:.75rem}footer p{margin:.35rem 0;color:var(--soft)}.sign{margin-top:2.5rem;font-size:.9rem}
 @media (max-width:44rem){.top{grid-template-columns:1fr;gap:1.5rem}.photo{order:-1;width:120px}.about{grid-template-columns:1fr;gap:1.5rem}.facts{text-align:left;padding:0}.entry,.proj,.row,.post{grid-template-columns:1fr}.toggle{top:1rem;right:1rem}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto}}
+
+.posts{list-style:none;margin:2rem 0 0;padding:0}
+.posts li{border-bottom:1px solid var(--line)}
+.posts a{display:grid;grid-template-columns:8rem 1fr;gap:.25rem 2rem;padding:1.4rem 0;text-decoration:none;color:var(--ink);transition:padding .25s}
+.posts a:hover{padding-left:.75rem;color:var(--ink)}
+.posts a:hover .t{text-decoration:underline;text-decoration-color:var(--gold);text-decoration-thickness:2px;text-underline-offset:6px}
+.posts .d{color:var(--soft);font-size:.95rem;padding-top:.5rem}
+.posts .t{font:400 clamp(1.7rem,4vw,2.3rem)/1.15 var(--display)}
+.posts .s{display:block;color:var(--soft);font-size:1rem;margin-top:.3rem}
+.more{margin-top:1.25rem}
+.essay{max-width:40rem;margin-top:1rem}.essay h2{font-size:2rem;margin:2.5rem 0 1rem}.essay p{color:var(--soft)}.essay .when{padding:0}
+details{border-bottom:1px solid var(--line)}
+summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:1rem;align-items:center;padding:1.2rem 0;font:400 1.5rem/1.25 var(--display)}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font:300 1.6rem var(--body);color:var(--gold);transition:transform .25s}
+details[open] summary::after{transform:rotate(45deg)}
+details p{margin:0 0 1.3rem;color:var(--soft);max-width:44rem}
+.btns{display:flex;flex-wrap:wrap;gap:.75rem;margin-top:1rem}.btns .btn{margin-top:0}
+@media (max-width:44rem){.posts a{grid-template-columns:1fr}}
