@@ -18,18 +18,36 @@ btn.addEventListener('click',function(){var n=root.getAttribute('data-theme')===
 var START=50;
 function show(v){n.textContent=(+v||0)+START}
    
-var hf=document.getElementById('hf');if(!hf)return;
-var NS='celestiakrubally-site',KEY='highfives',API='https://abacus.jasoncameron.dev/';
-var b=hf.querySelector('button'),n=hf.querySelector('.n'),m=hf.querySelector('.msg');
-function get(k){try{return localStorage.getItem(k)}catch(e){return null}}
-function set(k,v){try{localStorage.setItem(k,v)}catch(e){}}
-function show(v){n.textContent=v}
-function done(){b.disabled=true;b.querySelector('span').textContent='high fived';m.textContent="you're in the count"}
-fetch(API+'get/'+NS+'/'+KEY).then(function(r){return r.ok?r.json():{value:0}}).then(function(d){show(d.value||0)}).catch(function(){show(get('hf-local')||0)});
-if(get('hf-done'))done();
-b.addEventListener('click',function(){
-  b.classList.add('pop');set('hf-done','1');done();
-  fetch(API+'hit/'+NS+'/'+KEY).then(function(r){return r.json()}).then(function(d){show(d.value)})
-  .catch(function(){var v=(+get('hf-local')||0)+1;set('hf-local',v);show(v)});
+var START = 50;
+
+var hf = document.getElementById('hf');
+if (!hf) return;
+
+var NS = 'celestiakrubally-site', KEY = 'highfives', API = 'https://abacus.jasoncameron.dev/';
+var b = hf.querySelector('button'), n = hf.querySelector('.n'), m = hf.querySelector('.msg');
+
+function get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
+function set(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
+function show(v) { n.textContent = (+v || 0) + START; }
+function done() { b.disabled = true; b.querySelector('span').textContent = 'high fived'; m.textContent = "you're in the count"; }
+
+fetch(API + 'get/' + NS + '/' + KEY)
+  .then(function (r) { return r.ok ? r.json() : { value: 0 }; })
+  .then(function (d) { show(d.value || 0); })
+  .catch(function () { show(get('hf-local') || 0); });
+
+if (get('hf-done')) done();
+
+b.addEventListener('click', function () {
+  b.classList.add('pop');
+  set('hf-done', '1');
+  done();
+  fetch(API + 'hit/' + NS + '/' + KEY)
+    .then(function (r) { return r.json(); })
+    .then(function (d) { show(d.value); })
+    .catch(function () {
+      var v = (+get('hf-local') || 0) + 1;
+      set('hf-local', v);
+      show(v);
+    });
 });
-})();
