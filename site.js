@@ -1,4 +1,13 @@
 (function(){
+var P=window.POSTS||[];
+document.querySelectorAll('[data-posts]').forEach(function(ul){
+  var lim=+ul.getAttribute('data-posts')||P.length;
+  if(!P.length){ul.outerHTML='<p class="empty">First post coming soon.</p>';return}
+  ul.innerHTML=P.slice(0,lim).map(function(p){
+    return '<li><a href="'+p.url+'"><span class="d">'+p.date+'</span><span><span class="t">'+p.title+'</span>'+(p.summary?'<span class="s">'+p.summary+'</span>':'')+'</span></a></li>'}).join('');
+});
+})();
+(function(){
 var root=document.documentElement,btn=document.getElementById('toggle');
 function label(){btn.setAttribute('aria-label',root.getAttribute('data-theme')==='dark'?'Switch to light mode':'Switch to dark mode')}
 label();
@@ -6,6 +15,9 @@ btn.addEventListener('click',function(){var n=root.getAttribute('data-theme')===
 
 /* High five counter. Shared count lives on a free counter service (abacus.jasoncameron.dev).
    Change NS/KEY to something unique to you. If the service is unreachable the button still works locally. */
+var START=50;
+function show(v){n.textContent=(+v||0)+START}
+   
 var hf=document.getElementById('hf');if(!hf)return;
 var NS='celestiakrubally-site',KEY='highfives',API='https://abacus.jasoncameron.dev/';
 var b=hf.querySelector('button'),n=hf.querySelector('.n'),m=hf.querySelector('.msg');
