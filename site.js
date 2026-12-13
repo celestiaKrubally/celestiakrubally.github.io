@@ -1,0 +1,23 @@
+(function(){
+var root=document.documentElement,btn=document.getElementById('toggle');
+function label(){btn.setAttribute('aria-label',root.getAttribute('data-theme')==='dark'?'Switch to light mode':'Switch to dark mode')}
+label();
+btn.addEventListener('click',function(){var n=root.getAttribute('data-theme')==='dark'?'light':'dark';root.setAttribute('data-theme',n);try{localStorage.setItem('theme',n)}catch(e){}label()});
+
+/* High five counter. Shared count lives on a free counter service (abacus.jasoncameron.dev).
+   Change NS/KEY to something unique to you. If the service is unreachable the button still works locally. */
+var hf=document.getElementById('hf');if(!hf)return;
+var NS='celestiakrubally-site',KEY='highfives',API='https://abacus.jasoncameron.dev/';
+var b=hf.querySelector('button'),n=hf.querySelector('.n'),m=hf.querySelector('.msg');
+function get(k){try{return localStorage.getItem(k)}catch(e){return null}}
+function set(k,v){try{localStorage.setItem(k,v)}catch(e){}}
+function show(v){n.textContent=v}
+function done(){b.disabled=true;b.querySelector('span').textContent='high fived';m.textContent="you're in the count"}
+fetch(API+'get/'+NS+'/'+KEY).then(function(r){return r.ok?r.json():{value:0}}).then(function(d){show(d.value||0)}).catch(function(){show(get('hf-local')||0)});
+if(get('hf-done'))done();
+b.addEventListener('click',function(){
+  b.classList.add('pop');set('hf-done','1');done();
+  fetch(API+'hit/'+NS+'/'+KEY).then(function(r){return r.json()}).then(function(d){show(d.value)})
+  .catch(function(){var v=(+get('hf-local')||0)+1;set('hf-local',v);show(v)});
+});
+})();
