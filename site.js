@@ -23,6 +23,8 @@ var START = 50;
 var hf = document.getElementById('hf');
 if (!hf) return;
 
+var start = 50
+function show(v) { n.textContent = (+v || 0) + START; }
 var NS = 'celestiakrubally-site', KEY = 'highfives', API = 'https://abacus.jasoncameron.dev/';
 var b = hf.querySelector('button'), n = hf.querySelector('.n'), m = hf.querySelector('.msg');
 
