@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Celestia Krubally, Software Engineer</title>
+<meta name="description" content="Celestia Krubally is a Columbia Engineering computer science student building full-stack apps, LLM evaluation tools, and systems code in C.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400;1,9..144,600&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--night:#121641;--dusk:#28407a;--teal:#2f7a86;--peach:#f3b98c;--moon:#fff1d6;--moss:#8fbf9a;--ink:#f8ecd6;--mute:#c9c5dc;--serif:'Fraunces',Georgia,serif;--sans:'Nunito',system-ui,sans-serif}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{font:400 1.05rem/1.7 var(--sans);color:var(--ink);background:linear-gradient(180deg,#0d1036 0%,var(--night) 18%,var(--dusk) 52%,var(--teal) 82%,#d98f76 100%);overflow-x:hidden}
+body.lock{overflow:hidden}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--peach);outline-offset:3px;border-radius:6px}
+#sky{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+main,nav,header,footer{position:relative;z-index:2}
+@media(pointer:fine){body,a,button{cursor:none}}
+#dot{position:fixed;z-index:60;width:14px;height:14px;margin:-7px 0 0 -7px;border-radius:50%;background:radial-gradient(circle,#fff 0 25%,var(--peach) 60%,transparent 72%);box-shadow:0 0 18px 6px rgba(243,185,140,.5);pointer-events:none;transition:transform .2s;display:none}
+@media(pointer:fine){#dot{display:block}}
+#dot.big{transform:scale(2.4)}
+
+/* intro */
+#intro{position:fixed;inset:0;z-index:50;background:radial-gradient(ellipse at 50% 40%,#1d2260,#080a24 70%);display:grid;place-content:center;justify-items:center;text-align:center;transition:opacity 1.4s ease,visibility 1.4s}
+#intro.done{opacity:0;visibility:hidden}
+#cs{width:min(52vw,230px);overflow:visible}
+#cs polyline{fill:none;stroke:var(--peach);stroke-width:1.2;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:1;opacity:.8}
+#cs circle{fill:var(--moon);opacity:0;filter:drop-shadow(0 0 4px var(--peach));transition:opacity .6s}
+#intro.go polyline{stroke-dashoffset:0;transition:stroke-dashoffset 3.2s ease-in-out .3s}
+#intro h2{font:italic 400 clamp(2rem,6vw,3.2rem)/1.1 var(--serif);margin-top:1.2rem;opacity:0;transition:opacity 1.6s ease 3.2s;letter-spacing:.02em}
+#intro p{color:var(--mute);opacity:0;transition:opacity 1.6s ease 4s}
+#intro.go h2,#intro.go p{opacity:1}
+#skip{position:absolute;right:1.4rem;bottom:1.4rem;background:none;border:1px solid rgba(255,241,214,.35);color:var(--moon);padding:.45rem 1rem;border-radius:99px;font:600 .9rem var(--sans)}
+#skip:hover{background:rgba(255,241,214,.12)}
+
+/* nav */
+nav{position:fixed;top:0;left:0;right:0;z-index:20;display:flex;justify-content:space-between;align-items:center;padding:.9rem clamp(1rem,4vw,3rem);background:linear-gradient(180deg,rgba(13,16,54,.8),transparent)}
+nav .brand{font:italic 600 1.2rem var(--serif);text-decoration:none}
+nav ul{display:flex;gap:clamp(.8rem,2.5vw,1.8rem);list-style:none;padding:0;align-items:center}
+nav a{text-decoration:none;font-weight:600;font-size:.95rem}
+nav ul a:hover{color:var(--peach)}
+#snd{background:rgba(255,241,214,.1);border:1px solid rgba(255,241,214,.3);color:var(--moon);border-radius:99px;padding:.3rem .8rem;font:600 .85rem var(--sans)}
+@media(max-width:640px){nav li.hide{display:none}}
+
+/* hero */
+.hero{min-height:100vh;display:flex;flex-direction:column;justify-content:center;padding:7rem clamp(1.2rem,8vw,7rem) 14rem;position:relative;overflow:hidden}
+.hero h1{font:italic 400 clamp(3.4rem,11vw,8.5rem)/.95 var(--serif);letter-spacing:-.02em;text-shadow:0 0 40px rgba(243,185,140,.35);max-width:9em}
+.hero .lede{max-width:34rem;margin-top:1.6rem;font-size:clamp(1.1rem,2.2vw,1.35rem);color:var(--ink)}
+.hero .lede em{font-family:var(--serif)}
+.btns{display:flex;flex-wrap:wrap;gap:.9rem;margin-top:2.2rem}
+.btn{display:inline-block;text-decoration:none;font-weight:700;padding:.75rem 1.5rem;border-radius:99px;background:var(--peach);color:#3b1f2b;box-shadow:0 0 26px rgba(243,185,140,.4);transition:transform .25s,box-shadow .25s}
+.btn:hover{transform:translateY(-3px);box-shadow:0 0 38px rgba(243,185,140,.7)}
+.btn.ghost{background:transparent;color:var(--ink);box-shadow:none;border:1.5px solid rgba(248,236,214,.5)}
+.btn.ghost:hover{background:rgba(248,236,214,.1)}
+#moon{position:absolute;right:clamp(-6rem,4vw,5rem);top:12vh;width:clamp(170px,30vw,380px);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 36% 32%,#fffaf0,var(--moon) 45%,#f4cf9f 100%);box-shadow:0 0 60px 20px rgba(255,241,214,.35),0 0 180px 80px rgba(243,185,140,.22);border:0;padding:0;transition:filter .4s}
+#moon::before,#moon::after{content:"";position:absolute;border-radius:50%;background:rgba(217,150,110,.18)}
+#moon::before{width:22%;height:22%;left:56%;top:24%}
+#moon::after{width:12%;height:12%;left:30%;top:60%}
+#moon:hover{filter:brightness(1.08)}
+.cloud{position:absolute;height:60px;border-radius:99px;background:rgba(255,226,206,.2);filter:blur(14px);animation:drift linear infinite}
+.cloud.a{width:340px;top:62%;animation-duration:70s}
+.cloud.b{width:240px;top:30%;animation-duration:95s;animation-delay:-40s;background:rgba(190,180,255,.16)}
+.cloud.c{width:420px;top:78%;animation-duration:120s;animation-delay:-80s}
+@keyframes drift{from{transform:translateX(-45vw)}to{transform:translateX(130vw)}}
+.hills{position:absolute;left:0;right:0;bottom:-2px;width:100%;height:auto;display:block}
+.hint{position:absolute;left:50%;bottom:1.6rem;translate:-50% 0;color:var(--ink);font-size:.9rem;text-decoration:none;animation:bob 3s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(7px)}}
+
+/* sections */
+section{padding:clamp(4rem,9vw,7rem) clamp(1.2rem,8vw,7rem);max-width:78rem;margin:auto}
+h2.t{font:italic 400 clamp(2.2rem,5vw,3.6rem)/1.1 var(--serif);margin-bottom:.5rem}
+.sub{color:var(--mute);max-width:36rem;margin-bottom:2.8rem}
+.glass{background:rgba(18,22,65,.45);border:1px solid rgba(255,230,190,.2);border-radius:26px;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);padding:clamp(1.4rem,4vw,2.6rem)}
+
+/* work: a path of planets */
+.path{position:relative;display:grid;gap:2.4rem;padding-left:3.2rem}
+.path::before{content:"";position:absolute;left:1.1rem;top:.6rem;bottom:.6rem;width:2px;background:linear-gradient(var(--peach),var(--moss),transparent);opacity:.7}
+.stop{position:relative}
+.stop::before{content:"";position:absolute;left:-3.2rem;top:.2rem;width:2.2rem;height:2.2rem;border-radius:50%;background:radial-gradient(circle at 35% 30%,var(--c1),var(--c2));box-shadow:0 0 22px var(--c2)}
+.stop:nth-child(1){--c1:#ffe2b8;--c2:#e58f65}
+.stop:nth-child(2){--c1:#d9d2ff;--c2:#7c6fd0}
+.stop:nth-child(3){--c1:#c8f0d3;--c2:#3f9a78}
+.stop:nth-child(4){--c1:#bde6f5;--c2:#3f7fb8}
+.stop h3{font:600 1.5rem/1.25 var(--serif)}
+.when{color:var(--peach);font-weight:700;font-size:.95rem}
+.stop p{max-width:42rem;margin-top:.4rem;color:var(--ink)}
+.chips{display:flex;flex-wrap:wrap;gap:.45rem;margin-top:.8rem;list-style:none;padding:0}
+.chips li{padding:.15rem .75rem;border-radius:99px;background:rgba(255,241,214,.12);border:1px solid rgba(255,241,214,.22);font-size:.85rem;font-weight:600}
+
+/* projects: constellations */
+.cons{display:grid;grid-template-columns:repeat(6,1fr);gap:1.4rem}
+.c{grid-column:span 2;display:flex;flex-direction:column;gap:.5rem;transition:transform .35s,border-color .35s}
+.c:first-child{grid-column:span 4}
+.c:hover{transform:translateY(-5px) rotate(-.4deg);border-color:rgba(243,185,140,.6)}
+.c svg{width:100%;height:84px}
+.c svg polyline{fill:none;stroke:var(--peach);stroke-width:1;opacity:.55;stroke-dasharray:3 3}
+.c svg circle{fill:var(--moon);filter:drop-shadow(0 0 3px var(--peach))}
+.c h3{font:600 1.35rem/1.25 var(--serif)}
+.c p{font-size:.98rem}
+@media(max-width:800px){.cons{grid-template-columns:1fr}.c,.c:first-child{grid-column:auto}}
+
+/* beyond */
+.journal{font:italic 400 clamp(1.25rem,2.6vw,1.7rem)/1.7 var(--serif);max-width:46rem}
+.journal b{font-weight:600;color:var(--peach)}
+.also{margin-top:1.8rem;color:var(--mute);max-width:46rem;font-size:.98rem}
+
+/* contact */
+footer{text-align:center;padding:6rem 1.2rem 5rem}
+footer h2{font:italic 400 clamp(2.4rem,7vw,5rem)/1.05 var(--serif);text-shadow:0 0 36px rgba(255,241,214,.4)}
+footer .btns{justify-content:center}
+.links{margin-top:2rem;display:flex;justify-content:center;gap:1.6rem;flex-wrap:wrap}
+.links a{font-weight:700;text-underline-offset:5px}
+footer small{display:block;margin-top:3rem;color:rgba(255,241,214,.75)}
+#toast{position:fixed;left:50%;bottom:2rem;translate:-50% 0;z-index:40;background:rgba(255,241,214,.95);color:#3b1f2b;padding:.6rem 1.3rem;border-radius:99px;font:italic 600 1.1rem var(--serif);opacity:0;pointer-events:none;transition:opacity .5s}
+#toast.show{opacity:1}
+@media(prefers-reduced-motion:reduce){.cloud,.hint{animation:none}html{scroll-behavior:auto}#intro,#intro *{transition-duration:.01s!important;transition-delay:0s!important}}
+</style>
+</head>
+<body class="lock">
+<canvas id="sky" aria-hidden="true"></canvas>
+<div id="dot" aria-hidden="true"></div>
+
+<div id="intro" role="dialog" aria-label="Intro animation">
+  <svg id="cs" viewBox="0 0 200 200" aria-hidden="true"></svg>
+  <h2>Celestia Krubally</h2>
+  <p>Every star here is something I built.</p>
+  <button id="skip">Skip intro</button>
+</div>
+
+<nav>
+  <a class="brand" href="#top">Celestia</a>
+  <ul>
+    <li><a href="#work">Work</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li class="hide"><a href="#beyond">Beyond</a></li>
+    <li><a href="Celestia_Krubally_Resume.pdf">Resume</a></li>
+    <li><button id="snd" aria-pressed="false">Sound off</button></li>
+  </ul>
+</nav>
+
+<header class="hero" id="top">
+  <div class="cloud a"></div><div class="cloud b"></div><div class="cloud c"></div>
+  <button id="moon" aria-label="Click the moon to make a wish"></button>
+  <h1>Celestia Krubally</h1>
+  <p class="lede">I'm a Columbia Engineering computer science student. I build <em>full-stack apps</em>, tools that evaluate AI, and systems code in C. I like tracing a problem from the screen all the way down to the data.</p>
+  <div class="btns">
+    <a class="btn" href="#work">See my work</a>
+    <a class="btn ghost" href="Celestia_Krubally_Resume.pdf">Open resume</a>
+  </div>
+  <a class="hint" href="#work" aria-label="Scroll to work">scroll to begin</a>
+  <svg class="hills" viewBox="0 0 1440 260" preserveAspectRatio="none" aria-hidden="true">
+    <defs>
+      <linearGradient id="h1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4b8f8a"/><stop offset="1" stop-color="#2f7a86"/></linearGradient>
+      <linearGradient id="h2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2d6b78"/><stop offset="1" stop-color="#28407a"/></linearGradient>
+    </defs>
+    <path fill="url(#h1)" opacity=".85" d="M0 150C160 90 300 100 460 140S760 190 940 130 1260 60 1440 120V260H0Z"/>
+    <path fill="url(#h2)" d="M0 200C200 150 360 170 560 200S940 230 1120 180 1340 160 1440 190V260H0Z"/>
+  </svg>
+</header>
+
+<main>
+<section id="work">
+  <h2 class="t">Where I've been building</h2>
+  <p class="sub">Each stop is a different world: apps for real users, an AI product, a neuroscience lab, and a model train.</p>
+  <div class="path glass">
+    <article class="stop">
+      <h3>iRize, Resilience, Inc.</h3>
+      <div class="when">Full Stack Software Developer Intern, Oct 2026 to now</div>
+      <p>Built a housing reservation flow used by 500+ people with React, TypeScript, and Node.js. Connected React Native screens to REST APIs and Dockerized Azure services, and cut API latency by 10% through refactors.</p>
+      <ul class="chips"><li>React Native</li><li>TypeScript</li><li>Node.js</li><li>Docker</li><li>Azure</li></ul>
+    </article>
+    <article class="stop">
+      <h3>Devin</h3>
+      <div class="when">AI Product Developer Intern, Dec 2025 to Feb 2026</div>
+      <p>Shipped an AI companion chatbot with four personas on the OpenAI API. Wrote the product requirements, then refined it from feedback by 100+ users, with half of testers coming back.</p>
+      <ul class="chips"><li>OpenAI API</li><li>Product writing</li><li>User feedback</li></ul>
+    </article>
+    <article class="stop">
+      <h3>Darcy Kelley Neuroscience Lab</h3>
+      <div class="when">Research Assistant, Sep 2026 to now</div>
+      <p>Turned hours of messy recordings into clean graphs. My Python pipelines process 100+ audio files at 90% call-detection accuracy and cut manual work in half.</p>
+      <ul class="chips"><li>Python</li><li>Librosa</li><li>SciPy</li><li>Matplotlib</li></ul>
+    </article>
+    <article class="stop">
+      <h3>STEMcx</h3>
+      <div class="when">Systems and Software Engineering Intern, Summer 2024</div>
+      <p>Engineered a temperature-controlled model train with four sensors at 98% measurement accuracy, plus a safety circuit that reacts the moment the track overheats.</p>
+      <ul class="chips"><li>C++</li><li>Python</li><li>Arduino</li></ul>
+    </article>
+  </div>
+</section>
+
+<section id="projects">
+  <h2 class="t">Constellations</h2>
+  <p class="sub">Three projects, each a pattern of small pieces that make sense once you connect them.</p>
+  <div class="cons">
+    <article class="c glass">
+      <svg viewBox="0 0 300 84" aria-hidden="true"><polyline points="20,60 80,24 140,50 200,18 270,52"/><circle cx="20" cy="60" r="3.2"/><circle cx="80" cy="24" r="2.6"/><circle cx="140" cy="50" r="3.6"/><circle cx="200" cy="18" r="2.6"/><circle cx="270" cy="52" r="3.2"/></svg>
+      <h3>AI Humor and Sentiment Evaluator</h3>
+      <p>A web suite that uses multi-step prompt chains to compare AI outputs across three user personas, scoring each for humor and sentiment. It includes an admin portal with two-tier role-based access and shipped 10+ improvements over five rounds of feedback.</p>
+      <ul class="chips"><li>Python</li><li>REST APIs</li><li>Vercel</li></ul>
+    </article>
+    <article class="c glass">
+      <svg viewBox="0 0 300 84" aria-hidden="true"><polyline points="30,20 90,64 150,30 220,66 275,26"/><circle cx="30" cy="20" r="2.8"/><circle cx="90" cy="64" r="3.4"/><circle cx="150" cy="30" r="2.6"/><circle cx="220" cy="66" r="3"/><circle cx="275" cy="26" r="3.4"/></svg>
+      <h3>HTTP/1.0 Web Server</h3>
+      <p>A web server written in C from the sockets up. It serves static files and dynamic results, rejects path traversal, and builds HTML tables from a backend lookup service.</p>
+      <ul class="chips"><li>C</li><li>TCP sockets</li><li>Linux</li></ul>
+    </article>
+    <article class="c glass">
+      <svg viewBox="0 0 300 84" aria-hidden="true"><polyline points="25,46 85,18 150,56 210,22 268,60"/><circle cx="25" cy="46" r="3"/><circle cx="85" cy="18" r="3.4"/><circle cx="150" cy="56" r="2.6"/><circle cx="210" cy="22" r="3.2"/><circle cx="268" cy="60" r="2.8"/></svg>
+      <h3>Compost Tracking App</h3>
+      <p>A Flask app that helps composters log what they did and reminds them what the pile might need next.</p>
+      <ul class="chips"><li>Python</li><li>Flask</li><li>SQLite</li></ul>
+    </article>
+  </div>
+</section>
+
+<section id="beyond">
+  <h2 class="t">Off the clock</h2>
+  <p class="journal">I print <b>dragons</b> for my siblings, and for me. I keep rereading <b>Red Rising</b> and <b>House of Leaves</b>. I play fingerstyle <b>guitar</b> and a decent game of chess, make digital art, and sing loudly and badly.</p>
+  <p class="also">Also part of the story: NSBE, ColorStack Scholar, Rewriting the Code, Google Code Next Scholar, NCWIT Aspirations in Computing Maryland Awardee, and A. Peers Montgomery Memorial Scholar.</p>
+</section>
+</main>
+
+<footer>
+  <h2>Send a signal.</h2>
+  <p style="margin-top:1rem;color:var(--ink)">I'm looking for software engineering internships. Say hi, or tell me about a problem you're chasing.</p>
+  <div class="btns">
+    <a class="btn" href="mailto:celestiakruba@gmail.com">Email me</a>
+    <a class="btn ghost" href="https://calendly.com/celestially18/30min">Book a 30-minute call</a>
+  </div>
+  <div class="links">
+    <a href="https://www.linkedin.com/in/celestia-krubally/">LinkedIn</a>
+    <a href="https://github.com/celestiaKrubally">GitHub</a>
+    <a href="Celestia_Krubally_Resume.pdf">Resume</a>
+  </div>
+  <small>Made in New York under a large moon.</small>
+</footer>
+<div id="toast" role="status">make a wish</div>
+
+<script>
+const $=s=>document.querySelector(s),R=Math.random;
+const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+
+/* intro: stars connect into a C */
+const cs=$('#cs'),pts=[];
+for(let i=0;i<9;i++){const a=(35+i*36.25)*Math.PI/180;pts.push([100+72*Math.cos(a),100+72*Math.sin(a)])}
+cs.innerHTML='<polyline pathLength="1" points="'+pts.map(p=>p.join(',')).join(' ')+'"/>'+pts.map((p,i)=>`<circle cx="${p[0]}" cy="${p[1]}" r="3" style="transition-delay:${.3+i*.36}s"/>`).join('');
+const intro=$('#intro');
+function endIntro(){intro.classList.add('done');document.body.classList.remove('lock');sessionStorage.seen=1}
+if(sessionStorage.seen){intro.style.display='none';document.body.classList.remove('lock')}
+else{requestAnimationFrame(()=>{intro.classList.add('go');cs.querySelectorAll('circle').forEach(c=>c.style.opacity=1)});setTimeout(endIntro,still?600:6800)}
+$('#skip').onclick=endIntro;
+
+/* sky: stars, fireflies, shooting stars, cursor sparkle */
+const cv=$('#sky'),ctx=cv.getContext('2d');let W,H;const D=Math.min(devicePixelRatio||1,2);
+function rs(){W=innerWidth;H=innerHeight;cv.width=W*D;cv.height=H*D;ctx.setTransform(D,0,0,D,0,0)}
+addEventListener('resize',rs);rs();
+const stars=Array.from({length:170},()=>({x:R(),y:R()*.85,r:R()*1.3+.3,p:R()*6.28,s:R()*.03+.01}));
+const flies=Array.from({length:26},()=>({x:R(),y:R(),a:R()*6.28,v:R()*.0004+.0001,p:R()*6.28}));
+let sparks=[],shoot=[],mx=0,my=0,t=0;
+function shootStar(){shoot.push({x:R()*W*.8+W*.2,y:R()*H*.35,vx:-(5+R()*4),vy:2+R()*2,l:1})}
+addEventListener('pointermove',e=>{if(e.pointerType!=='mouse')return;mx=e.clientX;my=e.clientY;const d=$('#dot');d.style.left=mx+'px';d.style.top=my+'px';for(let i=0;i<2;i++)sparks.push({x:mx,y:my,vx:(R()-.5)*1.2,vy:(R()-.5)*1.2+.3,l:1})});
+document.addEventListener('pointerover',e=>{$('#dot').classList.toggle('big',!!e.target.closest('a,button'))});
+function frame(){
+  t++;ctx.clearRect(0,0,W,H);
+  const sy=scrollY;
+  stars.forEach(s=>{const a=.35+.65*Math.abs(Math.sin(s.p+t*s.s*(still?0:1)));ctx.fillStyle=`rgba(255,241,214,${a})`;ctx.beginPath();ctx.arc(s.x*W,s.y*H,s.r,0,6.28);ctx.fill()});
+  flies.forEach(f=>{if(!still){f.a+=Math.sin(t*.01+f.p)*.03;f.x+=Math.cos(f.a)*f.v;f.y+=Math.sin(f.a)*f.v*.7;if(f.x<0)f.x=1;if(f.x>1)f.x=0;if(f.y<0)f.y=1;if(f.y>1)f.y=0}
+    const g=.5+.5*Math.sin(t*.03+f.p),x=f.x*W,y=f.y*H;
+    ctx.fillStyle=`rgba(255,214,140,${.08+.1*g})`;ctx.beginPath();ctx.arc(x,y,9,0,6.28);ctx.fill();
+    ctx.fillStyle=`rgba(255,236,180,${.5+.4*g})`;ctx.beginPath();ctx.arc(x,y,1.8,0,6.28);ctx.fill()});
+  shoot=shoot.filter(s=>s.l>0);shoot.forEach(s=>{s.x+=s.vx;s.y+=s.vy;s.l-=.012;const g=ctx.createLinearGradient(s.x,s.y,s.x-s.vx*9,s.y-s.vy*9);g.addColorStop(0,`rgba(255,241,214,${s.l})`);g.addColorStop(1,'rgba(255,241,214,0)');ctx.strokeStyle=g;ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(s.x,s.y);ctx.lineTo(s.x-s.vx*9,s.y-s.vy*9);ctx.stroke()});
+  sparks=sparks.filter(p=>p.l>0);sparks.forEach(p=>{p.x+=p.vx;p.y+=p.vy;p.l-=.03;ctx.fillStyle=`rgba(255,214,160,${p.l*.8})`;ctx.beginPath();ctx.arc(p.x,p.y,p.l*2.4,0,6.28);ctx.fill()});
+  if(!still&&t%420===0)shootStar();
+  requestAnimationFrame(frame)}
+frame();
+
+/* moon parallax and wishes */
+const moon=$('#moon'),toast=$('#toast');
+addEventListener('scroll',()=>{moon.style.transform=`translateY(${scrollY*.25}px)`},{passive:true});
+moon.onclick=()=>{for(let i=0;i<4;i++)setTimeout(shootStar,i*220);toast.classList.add('show');setTimeout(()=>toast.classList.remove('show'),2400)};
+
+/* sound: a soft synthesized pad, off by default */
+let ac,master,on=false;const snd=$('#snd');
+snd.onclick=()=>{
+  if(!ac){ac=new(window.AudioContext||window.webkitAudioContext)();master=ac.createGain();master.gain.value=0;master.connect(ac.destination);
+    [110,220,277.18,329.63,440,554.37].forEach((f,i)=>{const o=ac.createOscillator(),g=ac.createGain(),l=ac.createOscillator(),lg=ac.createGain();
+      o.type='sine';o.frequency.value=f;g.gain.value=.04;l.frequency.value=.04+i*.027;lg.gain.value=.03;l.connect(lg);lg.connect(g.gain);o.connect(g);g.connect(master);o.start();l.start()})}
+  on=!on;if(on)ac.resume();
+  master.gain.cancelScheduledValues(ac.currentTime);master.gain.linearRampToValueAtTime(on?.55:0,ac.currentTime+1.5);
+  snd.textContent=on?'Sound on':'Sound off';snd.setAttribute('aria-pressed',on)};
+</script>
+</body>
+</html>
